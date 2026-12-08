@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        [Calls] The Calls SDK declares CAMERA, RECORD_AUDIO, BLUETOOTH_CONNECT, INTERNET and
+        the other permissions it needs in its own manifest. They are merged into this app automatically.
+    -->
+
+    <!-- Also declared by the Calls SDK. Listed here because the microphone foreground service type requires it. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Incoming call notifications (Android 13 or higher asks the user). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Show the incoming call screen over the lock screen. -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <!-- CallService keeps the call running while the app is in the background. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Required for the phoneCall foreground service type on Android 14 or higher. -->
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+
+    <application
+        android:name=".BaseApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SendbirdCalls">
+        <!--
+            Compose redraws the UI for rotation and window size changes, so the activity is not recreated.
+            This also keeps the call's video views attached while the screen rotates.
+            singleTop: notification taps are delivered to the running activity through onNewIntent().
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Sign in from a link: sendbird://<encoded sign-in information> -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sendbird" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Call notifications open MainActivity through this alias. It is not exported, so other apps cannot use it,
+            and MainActivity shows or answers a call only for intents that came through it.
+        -->
+        <activity-alias
+            android:name=".CallNotificationAlias"
+            android:exported="false"
+            android:targetActivity=".MainActivity" />
+
+        <!-- [Calls] The microphone type is added only after the call is connected. See CallService. -->
+        <service
+            android:name=".service.CallService"
+            android:exported="false"
+            android:foregroundServiceType="phoneCall|microphone" />
+
+        <!-- [Calls] FCM: receives incoming call pushes. -->
+        <service
+            android:name=".push.CallFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- QR code scanner: follow the device orientation instead of the library's fixed landscape. -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            tools:replace="screenOrientation" />
+    </application>
+
+</manifest>

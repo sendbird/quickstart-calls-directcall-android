@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The UI is drawn with Compose (see ui/theme/Theme.kt). This theme only sets the window style. -->
+    <style name="Theme.SendbirdCalls" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
