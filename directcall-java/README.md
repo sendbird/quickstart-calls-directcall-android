@@ -56,6 +56,16 @@ For security, signing in without a token is turned off by default in new Sendbir
  - **With an access token (recommended)**: issue one when you create the user on the dashboard, and enter it with the user ID on the sign-in screen.
  - **With a user ID only**: on the dashboard, go to **Settings > Application > Security** of your **test application** and set **Access token permission** to **Read & Write**. Use this setting for testing only.
 
+You can also change this setting with the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later, which requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x). `sendbird setup` signs you in and lets you select an organization and an application. Select your **test application** and save it as the default, because the next command changes the selected application:
+
+```bash
+npm install -g @sendbird/cli@latest
+sendbird setup
+sendbird app auth-policy set --guest-user-policy 0 --yes
+```
+
+To turn this setting off again, run the last command with `--guest-user-policy 2`.
+
 Before you launch your app, set **Access token permission** to **Deny login** and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
 
 ### Specify the Application ID
