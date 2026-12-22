@@ -65,6 +65,15 @@ If you would like to try the sample app specifically fit to your usage, you can 
  2. Create at least two new users: one as a `caller`, and the other as a `callee`.
  3. Note the `user_id` of each user for future reference.
 
+### Check how users sign in
+
+You can sign in to the sample app in two ways. A user that has been issued a token always needs it.
+
+ - **With an access token (recommended)**: issue one when you create the user on the dashboard, and enter it with the user ID on the sign-in screen.
+ - **With a user ID only**: on the dashboard, go to **Settings > Application > Security** of your **test application** and set **Access token permission** to **Read & Write**. Use this setting for testing only.
+
+Before you launch your app, set **Access token permission** to **Deny login** and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+
 ### Specify the Application ID
 
 To run the sample Android app on the Sendbird application specified earlier, your Sendbird application ID must be specified. On the sample client app’s source code, replace `SAMPLE_APP_ID` with `APP_ID` which you can find on your Sendbird application information. 

@@ -30,6 +30,10 @@ Its screens look the same as the `directcall-kotlin` sample, which is built with
    requires one).
 4. Enter the other user's ID and tap the video call or voice call button.
 
+To sign in without an access token, **Settings > Application > Security > Access token permission** on Sendbird Dashboard
+must be **Read & Write**. Use this setting for testing only, and set it to **Deny login** before you launch your app.
+See [User Authentication](https://sendbird.com/docs/security/documentation/app/user-authentication).
+
 ## Receive calls through push notifications
 
 Without push notifications, calls ring only while the app is running. To receive calls at any time:
