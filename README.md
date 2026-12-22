@@ -67,20 +67,38 @@ If you would like to try the sample app specifically fit to your usage, you can 
 
 ### Check how users sign in
 
-For security, signing in without a token is turned off by default in new Sendbird applications. You can sign in to the sample app in two ways. A user that has been issued a token always needs it.
+You can sign in to the sample app in two ways. A user that has been issued a token always needs it.
 
- - **With an access token (recommended)**: issue one when you create the user on the dashboard, and enter it with the user ID on the sign-in screen.
- - **With a user ID only**: on the dashboard, go to **Settings > Application > Security** of your **test application** and set **Access token permission** to **Read & Write**. Use this setting for testing only.
+ - **With an access token (recommended)**: issue one when you create the user on the dashboard, and enter it with the user ID on the sign-in screen. You don't need to change any setting.
+ - **With a user ID only**: turn on the setting below.
 
-You can also change this setting with the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later, which requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x). `sendbird setup` signs you in and lets you select an organization and an application. Select your **test application** and save it as the default, because the next command changes the selected application:
+**This setting is off by default. Turn it on only to run this sample without an access token.** It lets users sign in with a user ID only.
+
+| Setting | Default | For this sample |
+|---|---|---|
+| Sign in without a token | Off (**Deny login**) | On (**Read & Write**) |
+
+Use a test application only. Never turn this on in a production application.
+
+- **With the dashboard**: go to **Settings > Application > Security** of your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), set **Access token permission** to **Read & Write**, and save.
+- **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: run these commands. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
 npm install -g @sendbird/cli@latest
+
+# Sign in, select your test application, and save it as the default.
+# The next command changes the selected application.
 sendbird setup
+
+# Allow sign-in without a token (0: allow, 1: read only, 2: deny, the default)
 sendbird app auth-policy set --guest-user-policy 0 --yes
 ```
 
-To turn this setting off again, run the last command with `--guest-user-policy 2`.
+When you finish testing, turn it off again on the same dashboard page or with the CLI:
+
+```bash
+sendbird app auth-policy set --guest-user-policy 2 --yes
+```
 
 Before you launch your app, set **Access token permission** to **Deny login** and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
 

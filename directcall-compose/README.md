@@ -30,20 +30,36 @@ Its screens look the same as the `directcall-kotlin` sample, which is built with
    requires one).
 4. Enter the other user's ID and tap the video call or voice call button.
 
-For security, signing in without a token is turned off by default in new Sendbird applications.
-To sign in without an access token, **Settings > Application > Security > Access token permission** on Sendbird Dashboard
-must be **Read & Write**. Use this setting for testing only, and set it to **Deny login** before you launch your app.
-See [User Authentication](https://sendbird.com/docs/security/documentation/app/user-authentication).
+**This setting is off by default. Turn it on only to run this sample without an access token.** If you enter an access token on the sign-in screen, you don't need to change it.
 
-You can also change this setting with the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later, which requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x). `sendbird setup` signs you in and lets you select an organization and an application. Select your **test application** and save it as the default, because the next command changes the selected application:
+| Setting | Default | For this sample |
+|---|---|---|
+| Sign in without a token | Off (**Deny login**) | On (**Read & Write**) |
+
+Use a test application only. Never turn this on in a production application.
+
+- **With the dashboard**: go to **Settings > Application > Security** of your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), set **Access token permission** to **Read & Write**, and save.
+- **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: run these commands. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
 npm install -g @sendbird/cli@latest
+
+# Sign in, select your test application, and save it as the default.
+# The next command changes the selected application.
 sendbird setup
+
+# Allow sign-in without a token (0: allow, 1: read only, 2: deny, the default)
 sendbird app auth-policy set --guest-user-policy 0 --yes
 ```
 
-To turn this setting off again, run the last command with `--guest-user-policy 2`.
+When you finish testing, turn it off again on the same dashboard page or with the CLI:
+
+```bash
+sendbird app auth-policy set --guest-user-policy 2 --yes
+```
+
+Before you launch your app, set **Access token permission** to **Deny login** and
+[authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
 
 ## Receive calls through push notifications
 
