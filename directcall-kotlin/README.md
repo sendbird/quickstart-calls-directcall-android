@@ -49,6 +49,47 @@ If you would like to try the sample app specifically fit to your usage, you can 
  2. Create at least two new users: one as a `caller`, and the other as a `callee`.
  3. Note the `user_id` of each user for future reference.
 
+### Check how users sign in
+
+You can sign in to the sample app in two ways. A user that has been issued a token always needs it.
+
+ - **With an access token (recommended)**: issue one when you create the user on the dashboard, and enter it with the user ID on the sign-in screen. You don't need to change any setting.
+ - **With a user ID only**: turn on the setting below.
+
+**This setting is off by default. Turn it on only to run this sample without an access token.** It lets users sign in with a user ID only.
+
+| Setting | Default | For this sample |
+|---|---|---|
+| Sign in without a token | Off (**Deny login**) | On (**Read & Write**) |
+
+Use a test application only. Never turn this on in a production application.
+
+- **With the dashboard**: go to **Settings > Application > Security** of your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), set **Access token permission** to **Read & Write**, and save.
+- **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: sign in, and then find the ID of your organization and of your test application. The email address of your Sendbird account must be verified. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
+
+```bash
+npm install -g @sendbird/cli@latest
+
+sendbird login
+sendbird org list
+sendbird app list
+```
+
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next commands. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application:
+
+```bash
+# Allow sign-in without a token (0: allow, 1: read only, 2: deny, the default)
+sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
+```
+
+When you finish testing, turn it off again on the same dashboard page or with the CLI:
+
+```bash
+sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
+```
+
+Before you launch your app, set **Access token permission** to **Deny login** and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+
 ### Specify the Application ID
 
 To run the sample Android app on the Sendbird application specified earlier, your Sendbird application ID must be specified. On the sample client app’s source code, replace `SAMPLE_APP_ID` with `APP_ID` which you can find on your Sendbird application information. 
