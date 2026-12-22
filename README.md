@@ -67,7 +67,7 @@ If you would like to try the sample app specifically fit to your usage, you can 
 
 ### Check how users sign in
 
-You can sign in to the sample app in two ways. A user that has been issued a token always needs it.
+For security, signing in without a token is turned off by default in new Sendbird applications. You can sign in to the sample app in two ways. A user that has been issued a token always needs it.
 
  - **With an access token (recommended)**: issue one when you create the user on the dashboard, and enter it with the user ID on the sign-in screen.
  - **With a user ID only**: on the dashboard, go to **Settings > Application > Security** of your **test application** and set **Access token permission** to **Read & Write**. Use this setting for testing only.
