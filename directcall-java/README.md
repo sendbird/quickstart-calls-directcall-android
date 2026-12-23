@@ -45,15 +45,9 @@ If you would like to try the sample app specifically fit to your usage, you can 
 
 ### Create test users
 
- 1. On the Sendbird dashboard, navigate to the **Users** menu.
- 2. Create at least two new users: one as a `caller`, and the other as a `callee`. Issue an access token for each user.
- 3. Note the `user_id` and the access token of each user for future reference.
+**Keep sign-in without a token off.** This is the default (**Settings > Application > Security > Access token permission > Deny login**). The sample signs in with a user ID and an access token. Choose one method to create two users, `caller` and `callee`, in the same test application.
 
-### Check how users sign in
-
-**Keep sign-in without a token off.** This is the default (**Settings > Application > Security > Access token permission > Deny login**). The sample signs in with a user ID and an access token. Create test users with an access token in a test application:
-
-- **With the dashboard**: open your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), go to **Users**, create a user, and issue an access token for the user.
+- **With the dashboard**: open your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), go to **Users**, create both users, and issue a separate access token for each.
 - **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: sign in, and then find the ID of your organization and of your test application. The email address of your Sendbird account must be verified. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
@@ -64,13 +58,14 @@ sendbird org list
 sendbird app list
 ```
 
-Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next command. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application. The command saves the response, which contains the `access_token` of the new user, to a file. Delete the file when you no longer need it:
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` with the IDs of your organization and test application. Run one command per missing user. Each `--secret-output` path must point to a new file. Copy the `access_token` from each private file to the matching device and delete the files after testing.
 
 ```bash
-sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id USER_ID --nickname NICKNAME --issue-access-token true --secret-output ~/sendbird-test-user.json --yes
+sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id caller --nickname caller --issue-access-token true --secret-output ~/sendbird-caller.json --yes
+sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id callee --nickname callee --issue-access-token true --secret-output ~/sendbird-callee.json --yes
 ```
 
-Enter the user ID and the access token on the sign-in screen. The sample saves the token on the device and signs in automatically after the app restarts. Signing out deletes it.
+Sign in as `caller` on one device and `callee` on another using each user’s own token. The sample saves the token on the device and signs in automatically after the app restarts. Signing out deletes it.
 
 **In production, your app must get the token of the signed-in user from your own server**, which issues it with the Platform API, and get a new one when it expires. Never put a Platform API token in your app.
 
@@ -78,23 +73,11 @@ Before you launch your app, make sure that **Access token permission** is **Deny
 
 ### Specify the Application ID
 
-To run the sample Android app on the Sendbird application specified earlier, your Sendbird application ID must be specified. On the sample client app’s source code, replace `SAMPLE_APP_ID` with `APP_ID` which you can find on your Sendbird application information. 
-
-```java
-public class BaseApplication extends Application {
-    ...
-    
-    private static final String APP_ID = "SAMPLE_APP_ID";
-    ...
-    
-}
-```
+- **Java** — Replace `YOUR_APPLICATION_ID` in the `APP_ID` constant in [BaseApplication.java](app/src/main/java/com/sendbird/calls/quickstart/BaseApplication.java) with your test application ID.
 
 ### Build and run the sample app
 
-1. Build and run the sample app on your Android device.
-2. Install the application onto at least two separate devices for each test user you created earlier.
-3. If there are no two devices available, you can use an emulator to run the application instead.
+Build and run the same sample on two devices or emulators. Sign in with a different test user on each device.
 
 For more detail on how to build and run an Android application, refer to [Android Documentation](https://developer.android.com/studio/run).
 
