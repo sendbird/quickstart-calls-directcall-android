@@ -13,8 +13,8 @@ fun Context.getPushToken(handler: GetPushTokenHandler?) {
     val savedToken = getPushToken()
     if (savedToken.isNullOrEmpty()) {
         FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            val pushToken = task.result
-            if (!task.isSuccessful || pushToken == null) {
+            val pushToken = if (task.isSuccessful) task.result else null
+            if (pushToken == null) {
                 Log.i(TAG, "[PushUtils] getPushToken() => getInstanceId failed", task.exception)
                 handler?.onResult(
                     null,

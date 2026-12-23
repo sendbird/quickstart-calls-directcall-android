@@ -22,12 +22,7 @@ This section shows you the prerequisites you need for testing Sendbird Calls for
 
 ### Requirements
 
-The minimum requirements for Calls SDK for Android sample are:
-
-- Android 4.1 (API level 16) or higher
-- Java 8 or higher
-- Gradle 3.4.0 or higher
-- Calls SDK for Android 1.5.1 or higher
+Set the Gradle JDK to **JDK 17** in Android Studio and install **Android SDK Platform 35**. Use the included Gradle wrapper (8.6). Run the sample on two devices or emulators with Android 7.0 (API 24) or higher.
 
 For more details on **installing and configuring the Calls SDK for Android**, refer to [Calls for Android doc](https://sendbird.com/docs/calls/v1/android/getting-started/install-calls-sdk#2-step-2-install-the-calls-sdk).
 
@@ -73,6 +68,7 @@ Before you launch your app, make sure that **Access token permission** is **Deny
 
 ### Troubleshooting
 
+- **The Kotlin Views sample cannot get a push token.** It requests a Firebase Cloud Messaging (FCM) token before signing in. Check your network connection and use a device or emulator with Google Play services.
 - **Sign-in fails.** Check that the user belongs to the application you selected. Copy only the value of `access_token` from that user’s file, without the quotes. If the token was revoked, enter a new one.
 - **The CLI cannot save the token.** Choose a new file path for `--secret-output` in a private directory outside the repository. If the user already exists, use the saved token or issue a new one in the dashboard.
 - **Calls is unavailable.** Confirm that Calls is enabled for the same test application in the Sendbird Dashboard.

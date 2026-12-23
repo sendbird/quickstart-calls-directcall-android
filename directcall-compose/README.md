@@ -7,7 +7,7 @@ Its screens look the same as the `directcall-kotlin` sample, which is built with
 
 ## Features
 
-- Sign in with an application ID and user ID, a QR code from Sendbird Dashboard, or a `sendbird://` link
+- Sign in with an application ID, user ID, and access token, a QR code from Sendbird Dashboard, or a `sendbird://` link
 - Make voice and video calls
 - Receive calls through push notifications, also when the app is not running or the device is locked
 - Call screen: mute, camera on/off, camera switch, audio output, network quality and call duration
@@ -18,6 +18,7 @@ Its screens look the same as the `directcall-kotlin` sample, which is built with
 
 - Android Studio 2025.3 or higher (Android Gradle Plugin 9.1 support)
 - JDK 17 or higher
+- Android SDK Platform 37 and the included Gradle 9.8.2 wrapper
 - Android 7.0 (API level 24) or higher
 - A Sendbird application with Calls enabled, and at least two users
 

@@ -22,12 +22,7 @@ This section shows you the prerequisites you need for testing Sendbird Calls for
 
 ### Requirements
 
-The minimum requirements for Calls SDK for Android sample are:
-
-- Android 4.1 (API level 16) or higher
-- Java 8 or higher
-- Gradle 3.4.0 or higher
-- Calls SDK for Android 1.5.1 or higher
+Set the Gradle JDK to **JDK 17** in Android Studio and install **Android SDK Platform 33**. Use the included Gradle wrapper (7.5). Run the sample on two devices or emulators with Android 5.0 (API 21) or higher.
 
 For more details on **installing and configuring the Calls SDK for Android**, refer to [Calls for Android doc](https://sendbird.com/docs/calls/v1/android/getting-started/install-calls-sdk#2-step-2-install-the-calls-sdk).
 

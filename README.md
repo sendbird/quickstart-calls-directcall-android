@@ -38,12 +38,13 @@ This section shows you the prerequisites you need for testing Sendbird Calls for
 
 ### Requirements
 
-The minimum requirements for Calls SDK for Android sample are:
+Set the Gradle JDK to **JDK 17** in Android Studio. Install the Android SDK Platform listed for your sample and use its included Gradle wrapper. Choose two devices or emulators that meet the minimum Android version.
 
-- Android 4.1 (API level 16) or higher
-- Java 8 or higher
-- Gradle 3.4.0 or higher
-- Calls SDK for Android 1.5.1 or higher
+| Sample | Minimum Android version | Android SDK Platform | Gradle wrapper |
+|---|---|---|---|
+| directcall-java | Android 5.0 (API 21) | 33 | 7.5 |
+| directcall-kotlin | Android 7.0 (API 24) | 35 | 8.6 |
+| directcall-compose | Android 7.0 (API 24) | 37 | 9.8.2 |
 
 For more details on **installing and configuring the Calls SDK for Android**, refer to [Calls for Android doc](https://sendbird.com/docs/calls/v1/android/getting-started/install-calls-sdk#2-step-2-install-the-calls-sdk).
 
@@ -89,6 +90,7 @@ Before you launch your app, make sure that **Access token permission** is **Deny
 
 ### Troubleshooting
 
+- **The Kotlin Views sample cannot get a push token.** It requests a Firebase Cloud Messaging (FCM) token before signing in. Check your network connection and use a device or emulator with Google Play services.
 - **Sign-in fails.** Check that the user belongs to the application you selected. Copy only the value of `access_token` from that user’s file, without the quotes. If the token was revoked, enter a new one.
 - **The CLI cannot save the token.** Choose a new file path for `--secret-output` in a private directory outside the repository. If the user already exists, use the saved token or issue a new one in the dashboard.
 - **Calls is unavailable.** Confirm that Calls is enabled for the same test application in the Sendbird Dashboard.
@@ -108,6 +110,8 @@ For more detail on how to build and run an Android application, refer to [Androi
 <br />
 
 ## Build with Claude Code or Codex
+
+> **Already added the Sendbird marketplace?** If it points to `sendbird/sendbird-plugins`, skip the marketplace add command below. If it points to an older source, remove that source with `claude plugin marketplace remove sendbird` or `codex plugin marketplace remove sendbird` before adding the current one. See the [plugin installation guide](https://tools.docs.sendbird.com/plugins/client).
 
 The [Sendbird Client Plugin](https://tools.docs.sendbird.com/plugins/client) is Sendbird's official plugin for Claude Code and Codex. It adds Sendbird Chat, UIKit, and Calls (1-to-1 voice and video calls) to iOS, Android, React, and React Native apps, writing code from Sendbird documentation and the Sendbird SDK installed in your project. Its source is at [sendbird/sendbird-client-plugin](https://github.com/sendbird/sendbird-client-plugin).
 

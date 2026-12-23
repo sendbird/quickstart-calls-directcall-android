@@ -60,4 +60,5 @@
     <string name="calls_network_indicator_state_average">Average</string>
     <string name="calls_network_indicator_state_poor">Poor</string>
 
+    <string name="push_token_unavailable">Could not get a push token. Check your connection and Google Play services, then try again.</string>
 </resources>

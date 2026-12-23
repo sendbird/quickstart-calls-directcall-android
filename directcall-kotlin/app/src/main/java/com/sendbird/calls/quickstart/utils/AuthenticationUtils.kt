@@ -36,6 +36,7 @@ object AuthenticationUtils {
             context.getPushToken { token, e ->
                 if (e != null) {
                     Log.i(TAG,"[AuthenticationUtils] authenticate() => Failed (e: " + e.message + ")")
+                    context.showToast(context.getString(R.string.push_token_unavailable))
                     handler?.onResult(false)
                     return@getPushToken
                 }
