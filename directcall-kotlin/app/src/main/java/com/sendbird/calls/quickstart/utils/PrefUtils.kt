@@ -34,13 +34,9 @@ fun Context.getUserId(): String? {
     return getSharedPreferences().getString(PREF_KEY_USER_ID, "")
 }
 
-fun Context.setAccessToken(accessToken: String?) {
-    val editor = getSharedPreferences().edit()
-    editor.putString(PREF_KEY_ACCESS_TOKEN, accessToken).apply()
-}
-
-fun Context.getAccessToken(): String? {
-    return getSharedPreferences().getString(PREF_KEY_ACCESS_TOKEN, "")
+/** Removes the access token that an earlier version of this sample saved. */
+fun Context.removeSavedAccessToken() {
+    getSharedPreferences().edit().remove(PREF_KEY_ACCESS_TOKEN).apply()
 }
 
 fun Context.setCalleeId(calleeId: String?) {

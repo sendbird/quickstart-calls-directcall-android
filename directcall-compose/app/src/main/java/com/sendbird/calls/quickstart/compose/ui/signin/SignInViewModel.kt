@@ -24,11 +24,10 @@ data class SignInUiState(
 /** Signs in with an application ID, a user ID and an optional access token typed in by the user. */
 class SignInViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(
-        // Fill in the fields with the last signed-in user.
+        // Fill in the fields with the last signed-in user. The access token is not saved, so it is entered again.
         SignInUiState(
             appId = PrefStore.appId.orEmpty(),
             userId = PrefStore.userId.orEmpty(),
-            accessToken = PrefStore.accessToken.orEmpty(),
         )
     )
     val uiState: StateFlow<SignInUiState> = _uiState.asStateFlow()

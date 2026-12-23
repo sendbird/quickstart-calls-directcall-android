@@ -40,6 +40,8 @@ object AuthenticationUtils {
                     return@getPushToken
                 }
                 Log.i(TAG, "[AuthenticationUtils] authenticate(userId: $userId)")
+                // The access token is never saved on the device. In production, your app must get the token of the
+                // signed-in user from your own server, which issues it with the Platform API.
                 authenticate(AuthenticateParams(userId).setAccessToken(accessToken)) { _, e1 ->
                     if (e1 != null || token == null) {
                         Log.i(TAG,"[AuthenticationUtils] authenticate() => Failed (e1: " + e1?.message + ")")
@@ -57,7 +59,6 @@ object AuthenticationUtils {
                         }
                         context.setAppId(applicationId)
                         context.setUserId(userId)
-                        context.setAccessToken(accessToken)
                         context.setPushToken(token)
                         Log.i(TAG, "[AuthenticationUtils] authenticate() => OK")
                         handler?.onResult(true)
@@ -128,7 +129,6 @@ object AuthenticationUtils {
                 Log.i(TAG, "[AuthenticationUtils] deauthenticate() => OK")
             }
             context.setUserId(null)
-            context.setAccessToken(null)
             context.setCalleeId(null)
             context.setPushToken(null)
             handler?.onResult(e == null)
@@ -143,11 +143,11 @@ object AuthenticationUtils {
             return
         }
         val userId = context?.getUserId()
-        val accessToken = context?.getAccessToken()
         val pushToken = context?.getPushToken()
         if (!userId.isNullOrEmpty() && !pushToken.isNullOrEmpty()) {
             Log.i(TAG,"[AuthenticationUtils] autoAuthenticate() => authenticate(userId: $userId)")
-            authenticate(AuthenticateParams(userId).setAccessToken(accessToken)) { _, e ->
+            // The access token is not saved, so this fails for a user who needs a token. The user then signs in again.
+            authenticate(AuthenticateParams(userId)) { _, e ->
                 if (e != null) {
                     Log.i(TAG,"[AuthenticationUtils] autoAuthenticate() => authenticate() => Failed (e: " + e.message + ")")
                     context.showToastErrorMessage(e)

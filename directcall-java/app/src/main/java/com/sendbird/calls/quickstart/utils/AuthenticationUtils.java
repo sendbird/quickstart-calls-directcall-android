@@ -43,6 +43,8 @@ public class AuthenticationUtils {
                 }
 
                 Log.i(BaseApplication.TAG, "[AuthenticationUtils] authenticate(userId: " + userId + ")");
+                // The access token is never saved on the device. In production, your app must get the token of the
+                // signed-in user from your own server, which issues it with the Platform API.
                 SendBirdCall.authenticate(new AuthenticateParams(userId).setAccessToken(accessToken), (user, e1) -> {
                     if (e1 != null) {
                         Log.i(BaseApplication.TAG, "[AuthenticationUtils] authenticate() => Failed (e1: " + e1.getMessage() + ")");
@@ -68,7 +70,6 @@ public class AuthenticationUtils {
 
                         PrefUtils.setAppId(context, SendBirdCall.getApplicationId());
                         PrefUtils.setUserId(context, userId);
-                        PrefUtils.setAccessToken(context, accessToken);
                         PrefUtils.setPushToken(context, pushToken);
 
                         Log.i(BaseApplication.TAG, "[AuthenticationUtils] authenticate() => OK");
@@ -155,7 +156,6 @@ public class AuthenticationUtils {
             }
 
             PrefUtils.setUserId(context, null);
-            PrefUtils.setAccessToken(context, null);
             PrefUtils.setCalleeId(context, null);
             PrefUtils.setPushToken(context, null);
 
@@ -181,11 +181,11 @@ public class AuthenticationUtils {
         }
 
         String userId = PrefUtils.getUserId(context);
-        String accessToken = PrefUtils.getAccessToken(context);
         String pushToken = PrefUtils.getPushToken(context);
         if (!TextUtils.isEmpty(userId) && !TextUtils.isEmpty(pushToken)) {
             Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate() => authenticate(userId: " + userId + ")");
-            SendBirdCall.authenticate(new AuthenticateParams(userId).setAccessToken(accessToken), (user, e) -> {
+            // The access token is not saved, so this fails for a user who needs a token. The user then signs in again.
+            SendBirdCall.authenticate(new AuthenticateParams(userId), (user, e) -> {
                 if (e != null) {
                     Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate() => authenticate() => Failed (e: " + e.getMessage() + ")");
                     showToastErrorMessage(context, e);

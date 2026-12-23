@@ -34,6 +34,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -193,6 +196,7 @@ fun SampleTextField(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    isPassword: Boolean = false,
 ) {
     val focusManager = LocalFocusManager.current
     TextField(
@@ -202,7 +206,11 @@ fun SampleTextField(
         singleLine = true,
         enabled = enabled,
         textStyle = TextStyle(fontSize = 16.sp),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = if (isPassword) KeyboardType.Password else KeyboardType.Text,
+            imeAction = ImeAction.Done,
+        ),
         keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
         colors = TextFieldDefaults.colors(
             focusedContainerColor = DisabledBackground,

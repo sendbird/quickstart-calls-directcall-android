@@ -14,6 +14,7 @@ import com.sendbird.calls.handler.DirectCallListener
 import com.sendbird.calls.handler.SendBirdCallListener
 import com.sendbird.calls.quickstart.call.CallService
 import com.sendbird.calls.quickstart.utils.getAppId
+import com.sendbird.calls.quickstart.utils.removeSavedAccessToken
 import com.sendbird.calls.quickstart.utils.sendCallLogBroadcast
 import java.util.*
 
@@ -28,6 +29,7 @@ class BaseApplication : MultiDexApplication() {
     override fun onCreate() {
         super.onCreate()
         Log.i(TAG, "[BaseApplication] onCreate()")
+        removeSavedAccessToken()
         initSendBirdCall(getAppId())
     }
 

@@ -40,10 +40,6 @@ class SignInManuallyActivity : AppCompatActivity() {
         if (!savedAppId.isNullOrEmpty()) {
             binding.textInputEditTextUserId.setText(savedUserId)
         }
-        val savedAccessToken = getAccessToken()
-        if (!savedAppId.isNullOrEmpty()) {
-            binding.textInputEditTextAccessToken.setText(savedAccessToken)
-        }
         checkSignInStatus()
         binding.textInputEditTextAppId.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {

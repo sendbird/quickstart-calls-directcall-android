@@ -62,25 +62,14 @@ If you would like to try the sample app specifically fit to your usage, you can 
 ### Create test users
 
  1. On the Sendbird dashboard, navigate to the **Users** menu.
- 2. Create at least two new users: one as a `caller`, and the other as a `callee`.
- 3. Note the `user_id` of each user for future reference.
+ 2. Create at least two new users: one as a `caller`, and the other as a `callee`. Issue an access token for each user.
+ 3. Note the `user_id` and the access token of each user for future reference.
 
 ### Check how users sign in
 
-You can sign in to the sample app in two ways. A user that has been issued a token always needs it.
+**Keep sign-in without a token off.** This is the default (**Settings > Application > Security > Access token permission > Deny login**). The sample signs in with a user ID and an access token. Create test users with an access token in a test application:
 
- - **With an access token (recommended)**: issue one when you create the user on the dashboard, and enter it with the user ID on the sign-in screen. You don't need to change any setting.
- - **With a user ID only**: turn on the setting below.
-
-**This setting is off by default. Turn it on only to run this sample without an access token.** It lets users sign in with a user ID only.
-
-| Setting | Default | For this sample |
-|---|---|---|
-| Sign in without a token | Off (**Deny login**) | On (**Read & Write**) |
-
-Use a test application only. Never turn this on in a production application.
-
-- **With the dashboard**: go to **Settings > Application > Security** of your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), set **Access token permission** to **Read & Write**, and save.
+- **With the dashboard**: open your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), go to **Users**, create a user, and issue an access token for the user.
 - **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: sign in, and then find the ID of your organization and of your test application. The email address of your Sendbird account must be verified. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
@@ -91,20 +80,17 @@ sendbird org list
 sendbird app list
 ```
 
-Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next commands. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application:
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next command. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application. The command saves the response, which contains the `access_token` of the new user, to a file. Delete the file when you no longer need it:
 
 ```bash
-# Allow sign-in without a token (0: allow, 1: read only, 2: deny, the default)
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
+sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id USER_ID --nickname NICKNAME --issue-access-token true --secret-output ~/sendbird-test-user.json --yes
 ```
 
-When you finish testing, turn it off again on the same dashboard page or with the CLI:
+Enter the user ID and the access token on the sign-in screen. The sample does not save the token on the device, so enter it again after the app restarts. For the same reason, a user who needs a token may not be able to answer a call from a push notification that restarts the app. A production app gets a new token from your server in that case.
 
-```bash
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
-```
+**In production, your app must get the token of the signed-in user from your own server**, which issues it with the Platform API. Never put a Platform API token in your app.
 
-Before you launch your app, set **Access token permission** to **Deny login** and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+Before you launch your app, make sure that **Access token permission** is **Deny login**, and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
 
 ### Specify the Application ID
 

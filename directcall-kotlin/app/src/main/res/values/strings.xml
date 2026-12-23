@@ -9,7 +9,7 @@
     <string name="calls_sign_in_manually_title">Sign in</string>
     <string name="calls_app_id">Application ID</string>
     <string name="calls_user_id">User ID</string>
-    <string name="calls_access_token">Access token (optional)</string>
+    <string name="calls_access_token">Access token</string>
     <string name="calls_sign_in">Sign in</string>
 
     <string name="calls_empty_nickname">—</string>

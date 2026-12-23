@@ -37,13 +37,9 @@ public class PrefUtils {
         return getSharedPreferences(context).getString(PREF_KEY_USER_ID, "");
     }
 
-    public static void setAccessToken(Context context, String accessToken) {
-        SharedPreferences.Editor editor = getSharedPreferences(context).edit();
-        editor.putString(PREF_KEY_ACCESS_TOKEN, accessToken).apply();
-    }
-
-    public static String getAccessToken(Context context) {
-        return getSharedPreferences(context).getString(PREF_KEY_ACCESS_TOKEN, "");
+    /** Removes the access token that an earlier version of this sample saved. */
+    public static void removeSavedAccessToken(Context context) {
+        getSharedPreferences(context).edit().remove(PREF_KEY_ACCESS_TOKEN).apply();
     }
 
     public static void setCalleeId(Context context, String calleeId) {

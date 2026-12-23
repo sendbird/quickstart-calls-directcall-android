@@ -26,19 +26,12 @@ Its screens look the same as the `directcall-kotlin` sample, which is built with
 1. Open this `directcall-compose` folder in Android Studio.
 2. Run the `app` configuration on two devices.
 3. Sign in on each device: tap **Sign in with QR code** and scan the QR code from the Calls studio on Sendbird Dashboard,
-   or tap **Sign in with ID** and enter your application ID and a user ID (and an access token if your application
-   requires one).
+   or tap **Sign in with ID** and enter your application ID, a user ID, and the access token of the user.
 4. Enter the other user's ID and tap the video call or voice call button.
 
-**This setting is off by default. Turn it on only to run this sample without an access token.** If you enter an access token on the sign-in screen, you don't need to change it.
+**Keep sign-in without a token off.** This is the default (**Settings > Application > Security > Access token permission > Deny login**). The sample signs in with a user ID and an access token. Create test users with an access token in a test application:
 
-| Setting | Default | For this sample |
-|---|---|---|
-| Sign in without a token | Off (**Deny login**) | On (**Read & Write**) |
-
-Use a test application only. Never turn this on in a production application.
-
-- **With the dashboard**: go to **Settings > Application > Security** of your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), set **Access token permission** to **Read & Write**, and save.
+- **With the dashboard**: open your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), go to **Users**, create a user, and issue an access token for the user.
 - **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: sign in, and then find the ID of your organization and of your test application. The email address of your Sendbird account must be verified. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
@@ -49,21 +42,17 @@ sendbird org list
 sendbird app list
 ```
 
-Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next commands. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application:
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next command. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application. The command saves the response, which contains the `access_token` of the new user, to a file. Delete the file when you no longer need it:
 
 ```bash
-# Allow sign-in without a token (0: allow, 1: read only, 2: deny, the default)
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
+sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id USER_ID --nickname NICKNAME --issue-access-token true --secret-output ~/sendbird-test-user.json --yes
 ```
 
-When you finish testing, turn it off again on the same dashboard page or with the CLI:
+Enter the user ID and the access token on the sign-in screen. The sample does not save the token on the device, so enter it again after the app restarts. For the same reason, a user who needs a token may not be able to answer a call from a push notification that restarts the app. A production app gets a new token from your server in that case.
 
-```bash
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
-```
+**In production, your app must get the token of the signed-in user from your own server**, which issues it with the Platform API. Never put a Platform API token in your app.
 
-Before you launch your app, set **Access token permission** to **Deny login** and
-[authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+Before you launch your app, make sure that **Access token permission** is **Deny login**, and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
 
 ## Receive calls through push notifications
 
