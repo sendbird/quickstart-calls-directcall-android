@@ -22,17 +22,14 @@ fun Context.getPushToken(handler: GetPushTokenHandler?) {
                 )
                 return@addOnCompleteListener
             }
-            Log.i(TAG, "[PushUtils] getPushToken() => pushToken: $pushToken")
             handler?.onResult(pushToken, null)
         }
     } else {
-        Log.i(TAG, "[PushUtils] savedToken: $savedToken")
         handler?.onResult(savedToken, null)
     }
 }
 
 fun Context.registerPushToken(pushToken: String, handler: PushTokenHandler?) {
-    Log.i(TAG, "[PushUtils] registerPushToken(pushToken: $pushToken)")
     registerPushToken(
         pushToken,
         PushTokenType.FCM_VOIP,

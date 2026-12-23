@@ -39,7 +39,6 @@ object AuthenticationUtils {
                     handler?.onResult(false)
                     return@getPushToken
                 }
-                Log.i(TAG, "[AuthenticationUtils] authenticate(userId: $userId)")
                 authenticate(AuthenticateParams(userId).setAccessToken(accessToken)) { _, e1 ->
                     if (e1 != null || token == null) {
                         Log.i(TAG,"[AuthenticationUtils] authenticate() => Failed (e1: " + e1?.message + ")")
@@ -47,7 +46,6 @@ object AuthenticationUtils {
                         handler?.onResult(false)
                         return@authenticate
                     }
-                    Log.i(TAG,"[AuthenticationUtils] authenticate() => registerPushToken(pushToken: $token)")
                     registerPushToken(token,false) { e2 ->
                         if (e2 != null) {
                             Log.i(TAG,"[AuthenticationUtils] authenticate() => registerPushToken() => Failed (e2: " + e2.message + ")")
@@ -100,10 +98,8 @@ object AuthenticationUtils {
             handler?.onResult(false)
             return
         }
-        Log.i(TAG,"[AuthenticationUtils] deauthenticate(userId: " + currentUser?.userId + ")")
         val pushToken = context.getPushToken()
         if (!pushToken.isNullOrEmpty()) {
-            Log.i(TAG,"[AuthenticationUtils] deauthenticate() => unregisterPushToken(pushToken: $pushToken)")
             unregisterPushToken(pushToken, CompletionHandler { e: SendBirdException? ->
                 if (e != null) {
                     Log.i(TAG,"[AuthenticationUtils] unregisterPushToken() => Failed (e: " + e.message + ")")
@@ -138,7 +134,6 @@ object AuthenticationUtils {
     fun autoAuthenticate(context: Context?, handler: AutoAuthenticateHandler?) {
         Log.i(TAG, "[AuthenticationUtils] autoAuthenticate()")
         if (currentUser != null) {
-            Log.i(TAG,"[AuthenticationUtils] autoAuthenticate(userId: " + currentUser?.userId + ") => OK (SendBirdCall.getCurrentUser() != null)")
             handler?.onResult(currentUser?.userId)
             return
         }
@@ -146,7 +141,6 @@ object AuthenticationUtils {
         val accessToken = context?.getAccessToken()
         val pushToken = context?.getPushToken()
         if (!userId.isNullOrEmpty() && !pushToken.isNullOrEmpty()) {
-            Log.i(TAG,"[AuthenticationUtils] autoAuthenticate() => authenticate(userId: $userId)")
             authenticate(AuthenticateParams(userId).setAccessToken(accessToken)) { _, e ->
                 if (e != null) {
                     Log.i(TAG,"[AuthenticationUtils] autoAuthenticate() => authenticate() => Failed (e: " + e.message + ")")
@@ -154,7 +148,6 @@ object AuthenticationUtils {
                     handler?.onResult(null)
                     return@authenticate
                 }
-                Log.i(TAG,"[AuthenticationUtils] autoAuthenticate() => registerPushToken(pushToken: $pushToken)")
                 registerPushToken(
                     pushToken,
                     false,

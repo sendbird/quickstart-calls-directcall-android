@@ -42,7 +42,6 @@ public class AuthenticationUtils {
                     return;
                 }
 
-                Log.i(BaseApplication.TAG, "[AuthenticationUtils] authenticate(userId: " + userId + ")");
                 SendBirdCall.authenticate(new AuthenticateParams(userId).setAccessToken(accessToken), (user, e1) -> {
                     if (e1 != null) {
                         Log.i(BaseApplication.TAG, "[AuthenticationUtils] authenticate() => Failed (e1: " + e1.getMessage() + ")");
@@ -54,7 +53,6 @@ public class AuthenticationUtils {
                         return;
                     }
 
-                    Log.i(BaseApplication.TAG, "[AuthenticationUtils] authenticate() => registerPushToken(pushToken: " + pushToken + ")");
                     SendBirdCall.registerPushToken(pushToken, false, e2 -> {
                         if (e2 != null) {
                             Log.i(BaseApplication.TAG, "[AuthenticationUtils] authenticate() => registerPushToken() => Failed (e2: " + e2.getMessage() + ")");
@@ -128,10 +126,8 @@ public class AuthenticationUtils {
             return;
         }
 
-        Log.i(BaseApplication.TAG, "[AuthenticationUtils] deauthenticate(userId: " + SendBirdCall.getCurrentUser().getUserId() + ")");
         String pushToken = PrefUtils.getPushToken(context);
         if (!TextUtils.isEmpty(pushToken)) {
-            Log.i(BaseApplication.TAG, "[AuthenticationUtils] deauthenticate() => unregisterPushToken(pushToken: " + pushToken + ")");
             SendBirdCall.unregisterPushToken(pushToken, e -> {
                 if (e != null) {
                     Log.i(BaseApplication.TAG, "[AuthenticationUtils] unregisterPushToken() => Failed (e: " + e.getMessage() + ")");
@@ -173,7 +169,6 @@ public class AuthenticationUtils {
         Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate()");
 
         if (SendBirdCall.getCurrentUser() != null) {
-            Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate(userId: " + SendBirdCall.getCurrentUser().getUserId() + ") => OK (SendBirdCall.getCurrentUser() != null)");
             if (handler != null) {
                 handler.onResult(SendBirdCall.getCurrentUser().getUserId());
             }
@@ -184,7 +179,6 @@ public class AuthenticationUtils {
         String accessToken = PrefUtils.getAccessToken(context);
         String pushToken = PrefUtils.getPushToken(context);
         if (!TextUtils.isEmpty(userId) && !TextUtils.isEmpty(pushToken)) {
-            Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate() => authenticate(userId: " + userId + ")");
             SendBirdCall.authenticate(new AuthenticateParams(userId).setAccessToken(accessToken), (user, e) -> {
                 if (e != null) {
                     Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate() => authenticate() => Failed (e: " + e.getMessage() + ")");
@@ -196,7 +190,6 @@ public class AuthenticationUtils {
                     return;
                 }
 
-                Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate() => registerPushToken(pushToken: " + pushToken + ")");
                 SendBirdCall.registerPushToken(pushToken, false, e1 -> {
                     if (e1 != null) {
                         Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate() => registerPushToken() => Failed (e1: " + e1.getMessage() + ")");

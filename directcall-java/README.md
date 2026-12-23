@@ -67,9 +67,15 @@ sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id ca
 
 Sign in as `caller` on one device and `callee` on another using each user’s own token. The sample saves the token on the device and signs in automatically after the app restarts. Signing out deletes it.
 
-**In production, your app must get the token of the signed-in user from your own server**, which issues it with the Platform API, and get a new one when it expires. Never put a Platform API token in your app.
+The sample stores the access token in app-private preferences for convenience. **In production, obtain user tokens from your server**, which issues them through the Platform API. Follow your app’s secure storage policy and renew expired tokens through your server. Never embed a Platform API token in the app.
 
 Before you launch your app, make sure that **Access token permission** is **Deny login**, and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+
+### Troubleshooting
+
+- **Sign-in fails.** Check that the user belongs to the application you selected. Copy only the value of `access_token` from that user’s file, without the quotes. If the token was revoked, enter a new one.
+- **The CLI cannot save the token.** Choose a new file path for `--secret-output` in a private directory outside the repository. If the user already exists, use the saved token or issue a new one in the dashboard.
+- **Calls is unavailable.** Confirm that Calls is enabled for the same test application in the Sendbird Dashboard.
 
 ### Specify the Application ID
 
@@ -87,8 +93,8 @@ For more detail on how to build and run an Android application, refer to [Androi
 
 ### How to make a call
 
-1. Log in to the sample app on the primary device with the user ID set as the `caller`.
-2. Log in to the sample app on the secondary device using the ID of the user set as the `callee`. Alternatively, you can also use the Calls widget found on the Calls dashboard to log in as the `callee`.
+1. Log in to the sample app on the primary device as `caller` with that user’s access token.
+2. Log in to the sample app on the secondary device as `callee` with that user’s access token. Alternatively, you can also use the Calls widget found on the Calls dashboard to log in as the `callee`.
 3. On the primary device, specify the user ID of the `callee` and initiate a call.
 4. If all steps are followed correctly, an incoming call notification will appear on the device of the `callee`.
 5. Reverse the roles. Initiate a call from the other device.
