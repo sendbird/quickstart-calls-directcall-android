@@ -72,6 +72,10 @@ public class SignInManuallyActivity extends AppCompatActivity {
         if (!TextUtils.isEmpty(savedUserId)) {
             mTextInputEditTextUserId.setText(savedUserId);
         }
+        String savedAccessToken = PrefUtils.getAccessToken(mContext);
+        if (!TextUtils.isEmpty(savedAccessToken)) {
+            mTextInputEditTextAccessToken.setText(savedAccessToken);
+        }
         checkSignInStatus();
 
         mTextInputEditTextAppId.setOnEditorActionListener((textView, actionId, keyEvent) -> {

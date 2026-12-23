@@ -11,7 +11,6 @@ import com.sendbird.calls.quickstart.compose.data.PrefStore
 object SignIn {
     /**
      * Initializes the SDK with [appId], signs in [userId] and saves them for the next launch.
-     * [accessToken] is not saved.
      * Returns `false` and shows the error as a toast if it fails.
      */
     suspend fun signIn(context: Context, appId: String, userId: String, accessToken: String?): Boolean {
@@ -20,6 +19,7 @@ object SignIn {
             CallsManager.authenticate(userId, accessToken)
             PrefStore.appId = appId
             PrefStore.userId = userId
+            PrefStore.accessToken = accessToken
             true
         } catch (e: Exception) {
             showError(context, e)
@@ -27,17 +27,14 @@ object SignIn {
         }
     }
 
-    /**
-     * Signs in again with the user saved by the last sign-in. Returns `false` if there is none or it fails.
-     * The access token is not saved, so it fails for a user who needs a token. The user then signs in again.
-     */
+    /** Signs in again with the user saved by the last sign-in. Returns `false` if there is none or it fails. */
     suspend fun autoSignIn(context: Context): Boolean {
         if (CallsManager.currentUser != null) return true
         val appId = PrefStore.appId ?: return false
         val userId = PrefStore.userId ?: return false
         if (!CallsManager.init(context, appId)) return false
         return try {
-            CallsManager.authenticate(userId, accessToken = null)
+            CallsManager.authenticate(userId, PrefStore.accessToken)
             true
         } catch (e: Exception) {
             false

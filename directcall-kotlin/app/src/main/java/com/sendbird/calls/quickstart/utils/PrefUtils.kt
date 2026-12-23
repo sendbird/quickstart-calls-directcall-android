@@ -34,9 +34,18 @@ fun Context.getUserId(): String? {
     return getSharedPreferences().getString(PREF_KEY_USER_ID, "")
 }
 
-/** Removes the access token that an earlier version of this sample saved. */
-fun Context.removeSavedAccessToken() {
-    getSharedPreferences().edit().remove(PREF_KEY_ACCESS_TOKEN).apply()
+/**
+ * The access token entered on the sign-in screen. The sample saves it to sign in again after the app restarts,
+ * because it has no server. In production, your app must get the token of the signed-in user from your own
+ * server, which issues it with the Platform API, and get a new one when it expires.
+ */
+fun Context.setAccessToken(accessToken: String?) {
+    val editor = getSharedPreferences().edit()
+    editor.putString(PREF_KEY_ACCESS_TOKEN, accessToken).apply()
+}
+
+fun Context.getAccessToken(): String? {
+    return getSharedPreferences().getString(PREF_KEY_ACCESS_TOKEN, "")
 }
 
 fun Context.setCalleeId(calleeId: String?) {

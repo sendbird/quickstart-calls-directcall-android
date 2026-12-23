@@ -37,9 +37,18 @@ public class PrefUtils {
         return getSharedPreferences(context).getString(PREF_KEY_USER_ID, "");
     }
 
-    /** Removes the access token that an earlier version of this sample saved. */
-    public static void removeSavedAccessToken(Context context) {
-        getSharedPreferences(context).edit().remove(PREF_KEY_ACCESS_TOKEN).apply();
+    /**
+     * The access token entered on the sign-in screen. The sample saves it to sign in again after the app restarts,
+     * because it has no server. In production, your app must get the token of the signed-in user from your own
+     * server, which issues it with the Platform API, and get a new one when it expires.
+     */
+    public static void setAccessToken(Context context, String accessToken) {
+        SharedPreferences.Editor editor = getSharedPreferences(context).edit();
+        editor.putString(PREF_KEY_ACCESS_TOKEN, accessToken).apply();
+    }
+
+    public static String getAccessToken(Context context) {
+        return getSharedPreferences(context).getString(PREF_KEY_ACCESS_TOKEN, "");
     }
 
     public static void setCalleeId(Context context, String calleeId) {

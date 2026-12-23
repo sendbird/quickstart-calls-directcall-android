@@ -33,7 +33,6 @@ public class BaseApplication extends MultiDexApplication { // multidex
         super.onCreate();
         Log.i(BaseApplication.TAG, "[BaseApplication] onCreate()");
 
-        PrefUtils.removeSavedAccessToken(getApplicationContext());
         initSendBirdCall(PrefUtils.getAppId(getApplicationContext()));
     }
 

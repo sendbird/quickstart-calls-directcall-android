@@ -70,9 +70,9 @@ Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next command. Make sure that `YOU
 sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id USER_ID --nickname NICKNAME --issue-access-token true --secret-output ~/sendbird-test-user.json --yes
 ```
 
-Enter the user ID and the access token on the sign-in screen. The sample does not save the token on the device, so enter it again after the app restarts. For the same reason, a user who needs a token may not be able to answer a call from a push notification that restarts the app. A production app gets a new token from your server in that case.
+Enter the user ID and the access token on the sign-in screen. The sample saves the token on the device and signs in automatically after the app restarts. Signing out deletes it.
 
-**In production, your app must get the token of the signed-in user from your own server**, which issues it with the Platform API. Never put a Platform API token in your app.
+**In production, your app must get the token of the signed-in user from your own server**, which issues it with the Platform API, and get a new one when it expires. Never put a Platform API token in your app.
 
 Before you launch your app, make sure that **Access token permission** is **Deny login**, and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
 
