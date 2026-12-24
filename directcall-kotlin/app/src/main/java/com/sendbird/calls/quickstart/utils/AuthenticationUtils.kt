@@ -144,6 +144,11 @@ object AuthenticationUtils {
         if (!userId.isNullOrEmpty() && !pushToken.isNullOrEmpty()) {
             authenticate(AuthenticateParams(userId).setAccessToken(accessToken)) { _, e ->
                 if (e != null) {
+                    if (e.code in refusedCredentials) {
+                        context.setUserId(null)
+                        context.setAccessToken(null)
+                        context.setCalleeId(null)
+                    }
                     Log.i(TAG,"[AuthenticationUtils] autoAuthenticate() => authenticate() => Failed (e: " + e.message + ")")
                     context.showToastErrorMessage(e)
                     handler?.onResult(null)
@@ -193,3 +198,6 @@ fun Context.showToastErrorMessage(e: SendBirdException?) {
         showToast(e?.message ?: "")
     }
 }
+
+// Expired token, deactivated or missing user, invalid token, or revoked session.
+private val refusedCredentials = setOf(400109, 400300, 400301, 400302, 400310)

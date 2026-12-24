@@ -16,8 +16,12 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
+import java.util.List;
 
 public class AuthenticationUtils {
+    // Expired token, deactivated or missing user, invalid token, or revoked session.
+    private static final List<Integer> REFUSED_CREDENTIALS = Arrays.asList(400109, 400300, 400301, 400302, 400310);
 
     public interface AuthenticateHandler {
         void onResult(boolean isSuccess);
@@ -181,6 +185,11 @@ public class AuthenticationUtils {
         if (!TextUtils.isEmpty(userId) && !TextUtils.isEmpty(pushToken)) {
             SendBirdCall.authenticate(new AuthenticateParams(userId).setAccessToken(accessToken), (user, e) -> {
                 if (e != null) {
+                    if (REFUSED_CREDENTIALS.contains(e.getCode())) {
+                        PrefUtils.setUserId(context, null);
+                        PrefUtils.setAccessToken(context, null);
+                        PrefUtils.setCalleeId(context, null);
+                    }
                     Log.i(BaseApplication.TAG, "[AuthenticationUtils] autoAuthenticate() => authenticate() => Failed (e: " + e.getMessage() + ")");
                     showToastErrorMessage(context, e);
 

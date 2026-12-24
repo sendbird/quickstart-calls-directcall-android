@@ -56,6 +56,7 @@
     <string name="calls_invalid_qrcode">This QR code is not valid. Go to Calls studio and try scanning your QR code again.</string>
     <string name="calls_invalid_deep_link">Invalid deep link</string>
     <string name="calls_deep_linking_to_authenticate_failed">Could not authenticate deep link.</string>
+    <string name="calls_sign_in_again">Sign in again with a valid user ID and access token.</string>
     <string name="calls_auto_sign_in_failed_call_ended">Could not sign in, so the incoming call was ended.</string>
     <string name="calls_permission_denied">Permission denied.</string>
 
