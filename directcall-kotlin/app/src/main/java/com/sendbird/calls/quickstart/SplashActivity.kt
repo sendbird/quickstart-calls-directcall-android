@@ -1,7 +1,6 @@
 package com.sendbird.calls.quickstart
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import com.sendbird.calls.quickstart.utils.AuthenticationUtils
@@ -40,7 +39,6 @@ class SplashActivity : AppCompatActivity() {
         val data = intent.data ?: return false
         val scheme = data.scheme
         if (scheme != null && scheme == "sendbird") {
-            Log.i(TAG, "[SplashActivity] deep link: $data")
             mEncodedAuthInfo = data.host
             return !(mEncodedAuthInfo.isNullOrEmpty())
         }

@@ -22,12 +22,7 @@ This section shows you the prerequisites you need for testing Sendbird Calls for
 
 ### Requirements
 
-The minimum requirements for Calls SDK for Android sample are:
-
-- Android 4.1 (API level 16) or higher
-- Java 8 or higher
-- Gradle 3.4.0 or higher
-- Calls SDK for Android 1.5.1 or higher
+Set the Gradle JDK to **JDK 17** in Android Studio and install **Android SDK Platform 35**. Use the included Gradle wrapper (8.6). Run the sample on two devices or emulators with Android 7.0 (API 24) or higher.
 
 For more details on **installing and configuring the Calls SDK for Android**, refer to [Calls for Android doc](https://sendbird.com/docs/calls/v1/android/getting-started/install-calls-sdk#2-step-2-install-the-calls-sdk).
 
@@ -45,26 +40,9 @@ If you would like to try the sample app specifically fit to your usage, you can 
 
 ### Create test users
 
- 1. On the Sendbird dashboard, navigate to the **Users** menu.
- 2. Create at least two new users: one as a `caller`, and the other as a `callee`.
- 3. Note the `user_id` of each user for future reference.
+**Keep sign-in without a token off.** This is the default (**Settings > Application > Security > Access token permission > Deny login**). The sample signs in with a user ID and an access token. Choose one method to create two users, `caller` and `callee`, in the same test application.
 
-### Check how users sign in
-
-You can sign in to the sample app in two ways. A user that has been issued a token always needs it.
-
- - **With an access token (recommended)**: issue one when you create the user on the dashboard, and enter it with the user ID on the sign-in screen. You don't need to change any setting.
- - **With a user ID only**: turn on the setting below.
-
-**This setting is off by default. Turn it on only to run this sample without an access token.** It lets users sign in with a user ID only.
-
-| Setting | Default | For this sample |
-|---|---|---|
-| Sign in without a token | Off (**Deny login**) | On (**Read & Write**) |
-
-Use a test application only. Never turn this on in a production application.
-
-- **With the dashboard**: go to **Settings > Application > Security** of your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), set **Access token permission** to **Read & Write**, and save.
+- **With the dashboard**: open your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), go to **Users**, create both users, and issue a separate access token for each.
 - **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: sign in, and then find the ID of your organization and of your test application. The email address of your Sendbird account must be verified. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
@@ -75,40 +53,33 @@ sendbird org list
 sendbird app list
 ```
 
-Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next commands. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application:
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` with the IDs of your organization and test application. Run one command per missing user. Each `--secret-output` path must point to a new file. Copy the `access_token` from each private file to the matching device and delete the files after testing.
 
 ```bash
-# Allow sign-in without a token (0: allow, 1: read only, 2: deny, the default)
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
+sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id caller --nickname caller --issue-access-token true --secret-output ~/sendbird-caller.json --yes
+sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id callee --nickname callee --issue-access-token true --secret-output ~/sendbird-callee.json --yes
 ```
 
-When you finish testing, turn it off again on the same dashboard page or with the CLI:
+Sign in as `caller` on one device and `callee` on another using each user’s own token. The sample saves the token on the device and signs in automatically after the app restarts. Signing out deletes it.
 
-```bash
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
-```
+The sample stores the access token in app-private preferences for convenience. **In production, obtain user tokens from your server**, which issues them through the Platform API. Follow your app’s secure storage policy and renew expired tokens through your server. Never embed a Platform API token in the app.
 
-Before you launch your app, set **Access token permission** to **Deny login** and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+Before you launch your app, make sure that **Access token permission** is **Deny login**, and [authenticate users with a token](https://sendbird.com/docs/security/documentation/app/user-authentication).
+
+### Troubleshooting
+
+- **The Kotlin Views sample cannot get a push token.** It requests a Firebase Cloud Messaging (FCM) token before signing in. Check your network connection and use a device or emulator with Google Play services.
+- **Sign-in fails.** Check that the user belongs to the application you selected. Copy only the value of `access_token` from that user’s file, without the quotes. If the token was revoked, enter a new one.
+- **The CLI cannot save the token.** Choose a new file path for `--secret-output` in a private directory outside the repository. If the user already exists, use the saved token or issue a new one in the dashboard.
+- **Calls is unavailable.** Confirm that Calls is enabled for the same test application in the Sendbird Dashboard.
 
 ### Specify the Application ID
 
-To run the sample Android app on the Sendbird application specified earlier, your Sendbird application ID must be specified. On the sample client app’s source code, replace `SAMPLE_APP_ID` with `APP_ID` which you can find on your Sendbird application information. 
-
-```java
-public class BaseApplication extends Application {
-    ...
-    
-    private static final String APP_ID = "SAMPLE_APP_ID";
-    ...
-    
-}
-```
+- **Kotlin** — Replace `YOUR_APPLICATION_ID` in the `APP_ID` constant in [BaseApplication.kt](app/src/main/java/com/sendbird/calls/quickstart/BaseApplication.kt) with your test application ID.
 
 ### Build and run the sample app
 
-1. Build and run the sample app on your Android device.
-2. Install the application onto at least two separate devices for each test user you created earlier.
-3. If there are no two devices available, you can use an emulator to run the application instead.
+Build and run the same sample on two devices or emulators. Sign in with a different test user on each device.
 
 For more detail on how to build and run an Android application, refer to [Android Documentation](https://developer.android.com/studio/run).
 
@@ -118,8 +89,8 @@ For more detail on how to build and run an Android application, refer to [Androi
 
 ### How to make a call
 
-1. Log in to the sample app on the primary device with the user ID set as the `caller`.
-2. Log in to the sample app on the secondary device using the ID of the user set as the `callee`. Alternatively, you can also use the Calls widget found on the Calls dashboard to log in as the `callee`.
+1. Log in to the sample app on the primary device as `caller` with that user’s access token.
+2. Log in to the sample app on the secondary device as `callee` with that user’s access token. Alternatively, you can also use the Calls widget found on the Calls dashboard to log in as the `callee`.
 3. On the primary device, specify the user ID of the `callee` and initiate a call.
 4. If all steps are followed correctly, an incoming call notification will appear on the device of the `callee`.
 5. Reverse the roles. Initiate a call from the other device.

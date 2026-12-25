@@ -80,6 +80,7 @@ private fun SignInManuallyContent(
                 onAccessTokenChange,
                 stringResource(R.string.calls_access_token),
                 enabled = isEnabled,
+                isPassword = true,
             )
             Spacer(Modifier.height(32.dp))
             FilledButton(

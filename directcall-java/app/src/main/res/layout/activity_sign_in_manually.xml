@@ -83,6 +83,9 @@
                 android:textSize="16sp"
                 android:hint="@string/calls_access_token"
                 android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:saveEnabled="false"
                 android:singleLine="true" />
 
         </com.google.android.material.textfield.TextInputLayout>

@@ -30,13 +30,11 @@ public class PushUtils {
                 }
 
                 String pushToken = (task.getResult() != null ? task.getResult().getToken() : "");
-                Log.i(BaseApplication.TAG, "[PushUtils] getPushToken() => pushToken: " + pushToken);
                 if (handler != null) {
                     handler.onResult(pushToken, null);
                 }
             });
         } else {
-            Log.i(BaseApplication.TAG, "[PushUtils] savedToken: " + savedToken);
             if (handler != null) {
                 handler.onResult(savedToken, null);
             }
@@ -48,7 +46,6 @@ public class PushUtils {
     }
 
     public static void registerPushToken(Context context, String pushToken, PushTokenHandler handler) {
-        Log.i(BaseApplication.TAG, "[PushUtils] registerPushToken(pushToken: " + pushToken + ")");
 
         SendBirdCall.registerPushToken(pushToken, false, e -> {
             if (e != null) {

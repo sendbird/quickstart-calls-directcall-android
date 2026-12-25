@@ -13,8 +13,8 @@ fun Context.getPushToken(handler: GetPushTokenHandler?) {
     val savedToken = getPushToken()
     if (savedToken.isNullOrEmpty()) {
         FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            val pushToken = task.result
-            if (!task.isSuccessful || pushToken == null) {
+            val pushToken = if (task.isSuccessful) task.result else null
+            if (pushToken == null) {
                 Log.i(TAG, "[PushUtils] getPushToken() => getInstanceId failed", task.exception)
                 handler?.onResult(
                     null,
@@ -22,17 +22,14 @@ fun Context.getPushToken(handler: GetPushTokenHandler?) {
                 )
                 return@addOnCompleteListener
             }
-            Log.i(TAG, "[PushUtils] getPushToken() => pushToken: $pushToken")
             handler?.onResult(pushToken, null)
         }
     } else {
-        Log.i(TAG, "[PushUtils] savedToken: $savedToken")
         handler?.onResult(savedToken, null)
     }
 }
 
 fun Context.registerPushToken(pushToken: String, handler: PushTokenHandler?) {
-    Log.i(TAG, "[PushUtils] registerPushToken(pushToken: $pushToken)")
     registerPushToken(
         pushToken,
         PushTokenType.FCM_VOIP,

@@ -2,6 +2,7 @@ package com.sendbird.calls.quickstart.compose.calls
 
 import android.content.Context
 import android.widget.Toast
+import kotlinx.coroutines.CancellationException
 import com.sendbird.calls.SendBirdException
 import com.sendbird.calls.quickstart.compose.R
 import com.sendbird.calls.quickstart.compose.data.EncodedAuthInfo
@@ -36,7 +37,15 @@ object SignIn {
         return try {
             CallsManager.authenticate(userId, PrefStore.accessToken)
             true
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
+            if (e is SendBirdException && e.code in refusedCredentials) {
+                PrefStore.clearUser()
+                Toast.makeText(context, R.string.calls_sign_in_again, Toast.LENGTH_LONG).show()
+            } else {
+                showError(context, e)
+            }
             false
         }
     }
@@ -61,3 +70,6 @@ object SignIn {
         if (message.isNotEmpty()) Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
     }
 }
+
+// Expired token, deactivated or missing user, invalid token, or revoked session.
+private val refusedCredentials = setOf(400109, 400300, 400301, 400302, 400310)

@@ -12,12 +12,11 @@ import com.sendbird.calls.quickstart.utils.setPushToken
 class MyFirebaseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         if (handleFirebaseMessageData(remoteMessage.data)) {
-            Log.i(TAG, "[MyFirebaseMessagingService] onMessageReceived() => " + remoteMessage.data.toString())
+            Log.i(TAG, "[MyFirebaseMessagingService] onMessageReceived()")
         }
     }
 
     override fun onNewToken(token: String) {
-        Log.i(TAG, "[MyFirebaseMessagingService] onNewToken(token: $token)")
         if (currentUser != null) {
             registerPushToken(token) {
                 if (it != null) {

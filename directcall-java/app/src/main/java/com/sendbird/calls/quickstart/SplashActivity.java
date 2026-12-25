@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -48,7 +47,6 @@ public class SplashActivity extends AppCompatActivity {
             if (data != null) {
                 String scheme = data.getScheme();
                 if (scheme != null && scheme.equals("sendbird")) {
-                    Log.i(BaseApplication.TAG, "[SplashActivity] deep link: " + data.toString());
                     mEncodedAuthInfo = data.getHost();
                     if (!TextUtils.isEmpty(mEncodedAuthInfo)) {
                         result = true;
